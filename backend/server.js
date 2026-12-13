@@ -21,8 +21,9 @@ mongoose.connect(process.env.MONGO_URI)
         console.log("MongoDB Connected Successfully!");
     })
     .catch((error) => {
-        console.log("MongoDB Connection Error:", error);
-    });
+    console.log("MongoDB Connection Error:", error.message);
+    console.log("Error Details:", error.reason);
+});
 
 // Test API
 app.get('/', (req, res) => {
