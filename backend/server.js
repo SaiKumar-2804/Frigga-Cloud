@@ -16,14 +16,19 @@ app.get('/check', (req, res) => {
     res.send('Main server is working!');
 });
 // MongoDB connection
-mongoose.connect(process.env.MONGO_URI)
+
+mongoose.connect(process.env.MONGO_URI, {
+    serverSelectionTimeoutMS: 30000,
+    connectTimeoutMS: 30000,
+})
     .then(() => {
         console.log("MongoDB Connected Successfully!");
     })
     .catch((error) => {
-    console.log("MongoDB Connection Error:", error.message);
-    console.log("Error Details:", error.reason);
-});
+        console.log("MongoDB Connection Error:", error.message);
+        console.log("Error Details:", error.reason);
+    });
+
 
 // Test API
 app.get('/', (req, res) => {
