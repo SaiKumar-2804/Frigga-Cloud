@@ -1,0 +1,812 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #0b1020;
+  color: #f1f5f9;
+}
+
+.app {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+  width: 245px;
+  flex-shrink: 0;
+  background: #111827;
+  padding: 30px 20px;
+  border-right: 1px solid #263247;
+  position: relative;
+}
+
+.logo {
+  font-size: 23px;
+  margin-bottom: 55px;
+}
+
+.logo span {
+  color: #818cf8;
+}
+
+.menu-title {
+  color: #64748b;
+  font-size: 11px;
+  margin-bottom: 18px;
+  letter-spacing: 1px;
+}
+
+.menu {
+  padding: 14px;
+  margin-bottom: 8px;
+  color: #94a3b8;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.menu.active {
+  background: #252e4c;
+  color: #a5b4fc;
+}
+
+.sidebar-bottom {
+  position: absolute;
+  bottom: 30px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile,
+.user-avatar {
+  background: #6366f1;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+}
+
+.sidebar-bottom p {
+  color: #64748b;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+/* Main Dashboard */
+
+.main {
+  flex: 1;
+  min-width: 0;
+  padding: 35px;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 35px;
+}
+
+.welcome {
+  color: #818cf8;
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  margin-bottom: 10px;
+}
+
+.topbar h1 {
+  font-size: 30px;
+}
+
+/* Statistics */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.stat-card,
+.task-form,
+.task-list {
+  background: #151e30;
+  border: 1px solid #263247;
+  border-radius: 13px;
+  padding: 24px;
+}
+.stat-card {
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    border-color: #6366f1;
+    box-shadow: 0 8px 20px rgba(99, 102, 241, 0.15);
+}
+
+.stat-card p {
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.stat-card h2 {
+  font-size: 32px;
+  margin: 15px 0;
+  color: #a5b4fc;
+}
+
+.stat-card span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+/* Content Layout */
+
+.content {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.task-form h2,
+.task-list h2 {
+  font-size: 19px;
+}
+
+.subtitle {
+  color: #64748b;
+  font-size: 13px;
+  margin: 10px 0 25px;
+}
+
+/* Form Elements */
+
+form label {
+  display: block;
+  color: #cbd5e1;
+  font-size: 13px;
+  margin: 17px 0 9px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #0b1425;
+  color: white;
+  outline: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #818cf8;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+form button {
+  width: 100%;
+  padding: 13px;
+  margin-top: 20px;
+  border: none;
+  border-radius: 8px;
+  background: #6366f1;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+form button:hover {
+  background: #4f46e5;
+}
+
+form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Search and Filter */
+
+.search-input,
+.filter-select {
+  margin-bottom: 15px;
+}
+
+.filter-select {
+  cursor: pointer;
+}
+
+/* Task Items */
+
+.task-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 0;
+  border-bottom: 1px solid #263247;
+}
+
+.task-info {
+  min-width: 0;
+}
+
+.task-info h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.task-info p {
+  color: #94a3b8;
+  font-size: 13px;
+  margin-bottom: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* Priority Labels */
+
+.priority {
+  display: inline-block;
+  margin: 0 7px 8px 0;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.priority.low {
+  color: #4ade80;
+  background: #123329;
+}
+
+.priority.medium {
+  color: #fbbf24;
+  background: #3b2c16;
+}
+
+.priority.high {
+  color: #f87171;
+  background: #451a1a;
+}
+
+/* Status Labels */
+
+.status {
+  display: inline-block;
+  font-size: 11px;
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: #334155;
+}
+
+.status.completed {
+  color: #4ade80;
+  background: #123329;
+}
+
+.status.pending {
+  color: #fbbf24;
+  background: #3b2c16;
+}
+
+.status.in-progress {
+  color: #93c5fd;
+  background: #172e4b;
+}
+
+/* Task Actions */
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 125px;
+}
+
+.actions select {
+  padding: 8px;
+  font-size: 12px;
+}
+
+.delete-btn {
+  background: #7f1d1d;
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #991b1b;
+}
+
+/* Empty State */
+
+.empty {
+  text-align: center;
+  padding: 50px 10px;
+  color: #94a3b8;
+}
+
+.empty p {
+  font-size: 13px;
+  margin-top: 10px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1100px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .content {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .sidebar {
+    display: none;
+  }
+
+  .main {
+    padding: 18px;
+  }
+
+  .stats {
+    grid-template-columns: 1fr;
+  }
+
+  .task-item {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+/* Edit Task Buttons */
+
+.edit-btn {
+  background: #3730a3;
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background: #4338ca;
+}
+
+.save-btn {
+  background: #15803d;
+  color: white;
+  border: none;
+  padding: 10px;
+  margin-top: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background: #475569;
+  color: white;
+  border: none;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.edit-form label {
+  display: block;
+  margin: 12px 0 7px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.edit-form input,
+.edit-form textarea,
+.edit-form select {
+  margin-bottom: 8px;
+}
+
+/* Due Date */
+
+.due-date {
+  color: #94a3b8;
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.due-date.overdue {
+  color: #f87171;
+  font-weight: bold;
+}
+
+/* Edit Task Buttons */
+
+.edit-btn {
+  background: #3730a3;
+  color: white;
+  border: none;
+  padding: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background: #4338ca;
+}
+
+.save-btn {
+  background: #15803d;
+  color: white;
+  border: none;
+  padding: 10px;
+  margin-top: 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.cancel-btn {
+  background: #475569;
+  color: white;
+  border: none;
+  padding: 10px;
+  margin-top: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.edit-form label {
+  display: block;
+  margin: 12px 0 7px;
+  font-size: 13px;
+  color: #cbd5e1;
+}
+
+.edit-form input,
+.edit-form textarea,
+.edit-form select {
+  margin-bottom: 8px;
+}
+
+/* Topbar Notification Layout */
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.notification-wrapper {
+  position: relative;
+}
+
+.notification-bell {
+  position: relative;
+  background: #1e293b;
+  color: white;
+  border: 1px solid #334155;
+  padding: 10px 13px;
+  border-radius: 10px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.notification-bell:hover {
+  background: #3730a3;
+}
+
+.notification-count {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+  background: #ef4444;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+  min-width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+}
+
+.notification-panel {
+  position: absolute;
+  top: 50px;
+  right: 0;
+  width: 320px;
+  max-height: 420px;
+  overflow-y: auto;
+  background: #111827;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 16px;
+  z-index: 1000;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+.notification-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.notification-header h3 {
+  color: white;
+}
+
+.notification-header button {
+  background: transparent;
+  border: none;
+  color: #cbd5e1;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.notification-item {
+  padding: 13px;
+  border-bottom: 1px solid #334155;
+  color: #e2e8f0;
+}
+
+.notification-item strong {
+  display: block;
+  margin-bottom: 7px;
+}
+
+.notification-item p {
+  font-size: 12px;
+  color: #94a3b8;
+  margin: 6px 0;
+}
+
+.notification-overdue {
+  color: #f87171;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.notification-upcoming {
+  color: #a78bfa;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Upcoming and Overdue Sections */
+
+.upcoming-section,
+.overdue-section {
+  margin-bottom: 25px;
+}
+
+.overdue-section {
+  border: 1px solid #7f1d1d;
+}
+
+@media (max-width: 600px) {
+  .notification-panel {
+    width: 280px;
+    right: -55px;
+  }
+
+  .topbar-actions {
+    gap: 10px;
+  }
+}
+.logout-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-left: 15px;
+  transition: background 0.3s ease;
+}
+
+.logout-btn:hover {
+  background: #dc2626;
+}
+/* Profile Settings Page */
+.settings-page {
+    min-height: 100vh;
+    padding: 50px;
+    background: #f8fafc;
+    color: #1e293b;
+}
+
+.settings-page h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+}
+
+.settings-page p {
+    font-size: 16px;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    max-width: 500px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.settings-page button {
+    background: #6366f1;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Professional Profile Settings */
+
+.settings-page {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.settings-page h2 {
+    font-size: 28px;
+    color: #1e293b;
+    margin-bottom: 25px;
+}
+
+.profile-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.profile-form label {
+    font-weight: 600;
+    color: #334155;
+    margin-top: 8px;
+}
+
+.profile-form input {
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+}
+
+.profile-form input:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+}
+
+.profile-form input:disabled {
+    background: #f1f5f9;
+    cursor: not-allowed;
+}
+
+.profile-form button,
+.settings-page > button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #4f46e5;
+    color: white;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: background 0.2s ease;
+}
+
+.profile-form button:hover,
+.settings-page > button:hover {
+    background: #3730a3;
+}
+.profile-form input {
+    color: #1e293b;
+}
+
+.profile-form input:disabled {
+    color: #475569;
+    background-color: #f1f5f9;
+    opacity: 1;
+}
+.profile-form input {
+    color: #111827 !important;
+    background-color: #ffffff;
+    font-size: 16px;
+    font-weight: 500;
+    border: 1px solid #94a3b8;
+}
+
+.profile-form input:disabled {
+    color: #334155 !important;
+    background-color: #f1f5f9;
+    opacity: 1;
+}
+
+/* Smooth button hover border effect */
+
+.profile-form button,
+.settings-page > button {
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.profile-form button:hover,
+.settings-page > button:hover {
+    border: 2px solid #818cf8;
+    background-color: #4338ca;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.2);
+    transform: translateY(-2px);
+}
+.profile-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4f46e5, #818cf8);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(79, 70, 229, 0.2);
+}
+/* Mobile Responsive Design */
+
+@media (max-width: 768px) {
+
+    .sidebar {
+        width: 200px;
+    }
+
+    .main-content {
+        margin-left: 200px;
+        padding: 15px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .task-form,
+    .task-list {
+        padding: 16px;
+    }
+}
