@@ -4,7 +4,9 @@ import axios from "axios";
 import "./App.css";
 import Auth from "./Auth";
 
-const API = "http://localhost:5000/api/tasks";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
+const API = `${API_BASE_URL}/api/tasks`;
 
 function App() {
   const [tasks, setTasks] = useState([]);
@@ -300,7 +302,7 @@ if (activePage === "settings") {
   onClick={async () => {
     try {
       const response = await axios.put(
-        "http://localhost:5000/api/auth/profile",
+        `${API_BASE_URL}/api/auth/profile`,
         { name: newName },
         {
           headers: {

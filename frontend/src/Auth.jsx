@@ -3,7 +3,9 @@ import { useState } from "react";
 import axios from "axios";
 import "./Auth.css";
 
-const API = "http://localhost:5000/api/auth";
+const API_BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+
+const API = `${API_BASE_URL}/api/auth`;
 
 function Auth({ onLogin }) {
     const [isLogin, setIsLogin] = useState(true);
